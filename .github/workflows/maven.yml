@@ -48,8 +48,7 @@ jobs:
         with:
           name: myapp
           path: target/*.war
-
-                # 6. Install SonarQube Scanner CLI
+      # 6. Install SonarQube Scanner CLI
       - name: Install SonarQube Scanner CLI
         run: |
           if [ ! -d "$HOME/sonar-scanner-cli" ]; then
@@ -73,9 +72,8 @@ jobs:
             -Dsonar.host.url=$SONAR_HOST \
             -Dsonar.login=$SONAR_LOGIN
 
-
   deploy:
-    runs-on: [self-hosted, linux]
+    runs-on: ubuntu-latest
     needs: build
     environment: production
 
